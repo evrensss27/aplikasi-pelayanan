@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelayanan Praja & KSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10264a;--gold:#e8b23a;--mint:#dff3ea;--green:#13795b;--paper:#f6f8fb;--line:#cdd6e4}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 'Plus Jakarta Sans',sans-serif;background:var(--paper);color:var(--navy)}
+header{position:relative;background:linear-gradient(#10264ae6,#10264a99),url(kampus.jpg) center/cover,var(--navy);color:#fff;padding:28px 20px 0;border-bottom:6px solid var(--gold);text-align:center}
+#logo{height:88px;background:url(logo.png) center/contain no-repeat;margin-bottom:10px}
+header svg{display:block;width:100%;max-width:760px;margin:12px auto 0;height:auto}
+.wrap{max-width:620px;margin:auto}
+h1{font:800 clamp(2rem,8vw,3rem)/1.05 'Bricolage Grotesque',sans-serif;margin:0 0 8px}
+h2{font:600 1.35rem 'Bricolage Grotesque',sans-serif;margin:0 0 12px}
+main{position:relative;max-width:620px;margin:-20px auto 40px;padding:0 14px}
+nav{display:flex;gap:6px;background:#fff;padding:6px;border-radius:14px;border:1px solid var(--line)}
+button{font:600 1rem 'Plus Jakarta Sans',sans-serif;border:0;border-radius:10px;padding:12px;cursor:pointer;color:var(--navy);background:transparent}
+nav button{flex:1}
+nav button[aria-selected=true]{background:var(--gold)}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:14px}
+label{display:block;font-weight:600;margin-top:14px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;margin-top:4px;background:#fff;color:var(--navy)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.kirim{width:100%;background:var(--green);color:#fff;margin-top:20px}
+.kirim:disabled{opacity:.6}
+.kartu{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;overflow-wrap:anywhere;white-space:pre-line}
+.note{background:var(--mint);border-radius:10px;padding:12px;margin:0}
+#pesan{font-weight:600;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.grid button{aspect-ratio:1;background:var(--navy);font-size:clamp(1.5rem,8vw,2.2rem);padding:0}
+.grid button.buka{background:var(--mint)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div id="logo"></div>
+<h1>Pelayanan Praja & KSA</h1>
+<div>Pendaftaran Kamar Sakit Asrama, IPDN Kampus Sumatera Barat</div>
+</div>
+<svg viewBox="0 0 760 220" role="img" aria-label="Ilustrasi rumah gadang di perbukitan Sumatera Barat">
+<circle cx="620" cy="60" r="30" fill="#e8b23a"/>
+<path d="M0 190L150 80L270 160L420 60L600 170L690 120L760 160V220H0Z" fill="#2c5d77"/>
+<path d="M0 195Q190 150 380 190T760 180V220H0Z" fill="#13795b"/>
+<path d="M210 120Q260 135 285 70Q300 130 330 135Q355 125 365 45Q375 110 380 112Q385 110 395 45Q405 125 430 135Q460 130 475 70Q500 135 550 120L525 150H235Z" fill="#7a2e24" stroke="#e8b23a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M248 150H512L500 200H260Z" fill="#f2d9a0"/>
+<path d="M285 162h22v24h-22zM330 162h22v24h-22zM408 162h22v24h-22zM453 162h22v24h-22z" fill="#10264a"/>
+<path d="M366 200v-40h28v40z" fill="#7a2e24"/>
+</svg></header>
+<main>
+<nav>
+<button data-tab="daftar" aria-selected="true">Daftar KSA</button>
+<button data-tab="info" aria-selected="false">Alur</button>
+<button data-tab="game" aria-selected="false">Game santai</button>
+<button data-tab="admin" aria-selected="false">Admin</button>
+</nav>
+
+<section id="daftar">
+<p class="note">Kalau kondisimu gawat (sesak, pingsan, pendarahan, nyeri hebat), jangan tunggu form ini. Langsung hubungi petugas KSA atau pengasuh.</p>
+<form id="form">
+<label>Nama lengkap<input name="nama" required maxlength="80" autocomplete="name"></label>
+<label>NPP<input name="npp" required maxlength="30" autocomplete="off"></label>
+<label>Asdaf (asal pendaftaran)<input name="asdaf" required maxlength="80" placeholder="Contoh: Sulawesi Tenggara"></label>
+<label>Wisma<input name="wisma" required maxlength="60"></label>
+<label>Keluhan sakit<textarea name="keluhan" rows="3" required maxlength="500"></textarea></label>
+<label>Sejak kapan<select name="sejak" required><option value="">Pilih</option><option>Hari ini</option><option>Kemarin</option><option>2–3 hari</option><option>Lebih dari 3 hari</option></select></label>
+<button class="kirim" id="btn">Kirim pendaftaran</button>
+<div id="pesan" role="status"></div>
+</form>
+<h2 style="margin-top:24px">Pendaftaranmu</h2>
+<button class="kirim" id="segar" type="button">Perbarui status</button>
+<div id="riwayat"></div>
+</section>
+
+<section id="info" hidden>
+<h2>Alur pelayanan</h2>
+<ol>
+<li>Isi formulir di tab Daftar KSA.</li>
+<li>Tunggu konfirmasi petugas.</li>
+<li>Datang ke KSA untuk diperiksa.</li>
+<li>Ikuti arahan petugas dan laporkan ke pengasuh.</li>
+</ol>
+<p>Data yang kamu kirim hanya dipakai untuk pelayanan KSA.</p>
+</section>
+
+<section id="admin" hidden>
+<h2>Rekap pendaftar</h2>
+<form id="masuk">
+<label>Kata sandi admin<input type="password" id="sandi" required></label>
+<button class="kirim">Tampilkan data</button>
+</form>
+<div id="infoAdmin" role="status"></div>
+<div id="daftarAdmin"></div>
+</section>
+
+<section id="game" hidden>
+<h2>Cocokkan kartu</h2>
+<div>Langkah: <b id="langkah">0</b> <span id="menang"></span></div>
+<div class="grid" id="grid"></div>
+<button class="kirim" id="ulang">Acak ulang</button>
+</section>
+</main>
+<script>
+// TEMPEL URL Web App Google Apps Script di sini
+const URL_DATA = "";
+
+const $ = s => document.querySelector(s);
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => {
+    x.setAttribute('aria-selected', x === b);
+    $('#' + x.dataset.tab).hidden = x !== b;
+  });
+});
+
+async function kirim(data) {
+  if (!URL_DATA) throw new Error('URL data belum dipasang.');
+  const r = await fetch(URL_DATA, { method: 'POST', body: new URLSearchParams(data) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.pesan || 'Ditolak server.');
+  return j;
+}
+function ambilId() { try { return JSON.parse(localStorage.getItem('ksa') || '[]'); } catch { return []; } }
+function kartu(d) {
+  const el = document.createElement('div');
+  el.className = 'kartu';
+  el.textContent = `${d.nama} (NPP ${d.npp})\n${d.waktu}\nWisma: ${d.wisma}, Asdaf: ${d.asdaf}\nKeluhan: ${d.keluhan} (${d.sejak})\nStatus: ${d.status}`;
+  return el;
+}
+async function muatRiwayat() {
+  const ids = ambilId(), kotak = $('#riwayat');
+  if (!ids.length) { kotak.textContent = 'Belum ada pendaftaran dari perangkat ini.'; return; }
+  try {
+    const j = await kirim({ aksi: 'cek', ids: ids.join(',') });
+    kotak.replaceChildren(...j.data.map(kartu));
+  } catch { kotak.textContent = 'Riwayat belum bisa dimuat. Coba perbarui lagi.'; }
+}
+$('#segar').onclick = muatRiwayat;
+
+$('#form').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, pesan = $('#pesan'), btn = $('#btn');
+  btn.disabled = true; pesan.textContent = 'Mengirim…';
+  try {
+    const j = await kirim([...new FormData(form), ['aksi', 'daftar']]);
+    try { localStorage.setItem('ksa', JSON.stringify([j.id, ...ambilId()].slice(0, 20))); } catch {}
+    form.reset();
+    pesan.textContent = 'Pendaftaran terkirim. Semoga lekas sembuh!';
+    muatRiwayat();
+  } catch {
+    pesan.textContent = 'Pendaftaran belum terkonfirmasi. Coba lagi, atau lapor langsung ke petugas KSA.';
+  }
+  btn.disabled = false;
+};
+muatRiwayat();
+
+let sandi = '';
+async function muatAdmin() {
+  const info = $('#infoAdmin');
+  info.textContent = 'Memuat…';
+  try {
+    const j = await kirim({ aksi: 'admin', sandi });
+    info.textContent = `${j.data.length} pendaftar, terbaru di atas. Diperbarui otomatis tiap 30 detik.`;
+    $('#daftarAdmin').replaceChildren(...j.data.map(d => {
+      const el = kartu(d), pilih = document.createElement('select');
+      pilih.setAttribute('aria-label', 'Ubah status');
+      ['Menunggu', 'Diterima', 'Sudah diperiksa', 'Selesai'].forEach(x => pilih.add(new Option(x)));
+      pilih.value = d.status;
+      pilih.onchange = async () => {
+        try { await kirim({ aksi: 'status', sandi, id: d.id, status: pilih.value }); muatAdmin(); }
+        catch (err) { info.textContent = 'Status gagal disimpan: ' + err.message; }
+      };
+      el.append(pilih);
+      return el;
+    }));
+  } catch (err) { info.textContent = err.message; }
+}
+$('#masuk').onsubmit = e => { e.preventDefault(); sandi = $('#sandi').value; muatAdmin(); };
+setInterval(() => { if (sandi && !$('#admin').hidden && document.activeElement.tagName !== 'SELECT') muatAdmin(); }, 30000);
+
+let buka = [], langkah = 0, cocok = 0;
+function mulai() {
+  buka = []; langkah = cocok = 0;
+  $('#langkah').textContent = 0; $('#menang').textContent = '';
+  const k = ['🩺','💊','🌡️','🍎','💧','😴','🎖️','🏥'];
+  const d = [...k, ...k].sort(() => Math.random() - .5);
+  $('#grid').replaceChildren(...d.map((v, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Kartu ' + (i + 1));
+    b.onclick = () => {
+      if (buka.length > 1 || b.textContent) return;
+      b.textContent = v; b.className = 'buka'; buka.push(b);
+      if (buka.length < 2) return;
+      $('#langkah').textContent = ++langkah;
+      const [x, y] = buka;
+      if (x.textContent === y.textContent) {
+        buka = [];
+        if (++cocok === 8) $('#menang').textContent = '· Semua cocok, keren!';
+      } else {
+        const ini = buka;
+        setTimeout(() => { if (ini !== buka) return; ini.forEach(c => { c.textContent = ''; c.className = ''; }); buka = []; }, 700);
+      }
+    };
+    return b;
+  }));
+}
+$('#ulang').onclick = mulai;
+mulai();
+</script>
+</body>
+</html>
