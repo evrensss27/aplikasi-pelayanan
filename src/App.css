@@ -1,0 +1,54 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#f4f6fa;color:#192b43}
+button{cursor:pointer;font-family:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#102747;color:white;padding:25px 17px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;padding-bottom:27px;border-bottom:1px solid #ffffff25}
+.brand span{font-size:30px}
+.brand b{font-size:13px;display:block}
+.brand small{font-size:9px;color:#b6c5d8}
+.side-title{font-size:10px;color:#91a5bd;margin:30px 10px 12px;letter-spacing:1px}
+.nav{border:0;background:transparent;color:#cbd5e1;padding:14px;text-align:left;border-radius:7px;margin-bottom:6px;font-size:12px}
+.nav.active,.nav:hover{background:#294a70;color:white}
+.side-bottom{margin-top:auto;border-top:1px solid #ffffff25;padding-top:20px;font-size:11px;color:#8de0b7}
+.side-bottom small{color:#aebdd0}
+.main{flex:1;min-width:0;padding:0 32px}
+.header{height:90px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e3e8ef;margin-bottom:27px}
+.header small{color:#8492a6;font-size:10px}
+.header h2{font-size:20px;margin-top:5px}
+.admin{font-size:11px;color:#52647a}
+.hero{background:linear-gradient(110deg,#102747,#27527d);color:white;padding:40px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;min-height:225px}
+.hero small{color:#e3bd6b;letter-spacing:2px;font-weight:700}
+.hero h1{font-size:31px;line-height:1.35;margin:12px 0}
+.hero p{font-size:12px;color:#d0dbea}
+.hero-icon{font-size:90px}
+.gold{background:#d7ad58;color:#102747;border:0;border-radius:7px;padding:12px 18px;font-weight:700;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:25px 0}
+.stats div,.services article,.panel{background:white;border:1px solid #e9edf3;border-radius:11px;padding:21px}
+.stats small{color:#8290a2;font-size:11px}
+.stats h2{font-size:28px;margin-top:10px;color:#173557}
+.section-title{font-size:18px;margin:30px 0 16px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.service-icon{font-size:27px;margin-bottom:14px}
+.services h3{font-size:13px;min-height:36px}
+.services p{font-size:11px;color:#8995a5;margin:10px 0}
+.services button,.service-row button{border:0;background:#edf3fa;color:#214c78;padding:9px 12px;border-radius:6px;font-size:11px;font-weight:700}
+.panel{padding:30px;margin-bottom:30px}
+.panel h2{font-size:19px}
+.panel>p{font-size:12px;color:#8390a1;margin:9px 0 25px}
+form{max-width:650px}
+form label{display:block;font-size:12px;font-weight:600;margin:16px 0 8px}
+form input,form select,form textarea{width:100%;padding:13px;border:1px solid #dce3ec;border-radius:7px;font:12px Inter,sans-serif;background:white}
+.submit{margin-top:20px;padding:13px 22px;background:#173b62;color:white;border:0;border-radius:7px;font-weight:700}
+.service-row,.history{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 0;border-bottom:1px solid #edf0f4;font-size:12px}
+.history small{display:block;color:#8491a3;margin:7px 0}
+.history p{color:#8491a3;font-size:11px}
+.status{padding:7px 10px;border-radius:20px;background:#fff1d9;color:#a97820;font-size:10px}
+.status.Selesai{background:#e1f6e9;color:#21834e}
+.status.Diproses{background:#e4edff;color:#315eaa}
+.history button{border:0;color:#b44343;background:#fff0f0;padding:8px;border-radius:5px;font-size:10px}
+footer{text-align:center;padding:25px;color:#8793a3;font-size:10px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.sidebar{width:70px;padding:15px 7px}.brand{justify-content:center}.brand div,.side-title,.side-bottom{display:none}.nav{font-size:0;text-align:center;padding:14px 3px}.nav:first-letter{font-size:16px}.main{padding:0 12px}.hero{padding:23px}.hero h1{font-size:23px}.hero-icon{display:none}.services{grid-template-columns:1fr}.header{height:75px}.admin{display:none}.history{flex-wrap:wrap}}
