@@ -6,10 +6,10 @@
 <title>Pelayanan Praja & KSA</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#10264a;--gold:#e8b23a;--mint:#dff3ea;--green:#13795b;--paper:#f6f8fb;--line:#cdd6e4}
+:root{--navy:#0b4650;--gold:#7ee8d0;--mint:#e0f8f2;--green:#0a7c70;--paper:#e8f6f5;--line:#bfe0dd}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.6 'Plus Jakarta Sans',sans-serif;background:var(--paper);color:var(--navy)}
-header{position:relative;background:linear-gradient(#10264ae6,#10264a99),url(kampus.jpg) center/cover,var(--navy);color:#fff;padding:28px 20px 0;border-bottom:6px solid var(--gold);text-align:center}
+header{position:relative;background:linear-gradient(#06606ae6,#0b9a8a99),url(kampus.jpg) center/cover,var(--navy);color:#fff;padding:28px 20px 0;border-bottom:6px solid var(--gold);text-align:center}
 #logo{height:88px;background:url(logo.png) center/contain no-repeat;margin-bottom:10px}
 header svg{display:block;width:100%;max-width:760px;margin:12px auto 0;height:auto}
 .wrap{max-width:620px;margin:auto}
@@ -33,32 +33,55 @@ input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px sol
 .grid button{aspect-ratio:1;background:var(--navy);font-size:clamp(1.5rem,8vw,2.2rem);padding:0}
 .grid button.buka{background:var(--mint)}
 [hidden]{display:none}
+body{background:radial-gradient(circle at 20% 10%,#fff,var(--paper) 60%) fixed}
+section,nav,.kartu{box-shadow:0 6px 0 #a9d5d0,0 16px 30px #0b465033;border-color:#fff}
+nav button[aria-selected=true],.kirim,.grid button{box-shadow:0 5px 0 #052f36;transition:transform .1s,box-shadow .1s}
+nav button:active,.kirim:active,.grid button:active{transform:translateY(4px);box-shadow:0 1px 0 #052f36}
+input,select,textarea{box-shadow:inset 0 3px 6px #0b46501f}
+h1{text-shadow:0 2px 0 #075a60,0 4px 0 #064a50,0 8px 16px #0006}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+body:not([data-hal=beranda]) header svg{display:none}
+body:not([data-hal=beranda]) header{padding-bottom:40px}
+.layang{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5;perspective:600px}
+.layang span{position:absolute;font-size:clamp(34px,6vw,70px);opacity:.9;filter:drop-shadow(2px 3px 0 #0b465055) drop-shadow(0 18px 12px #0b465055);animation:layang 7s ease-in-out infinite alternate}
+@keyframes layang{from{transform:translateY(-18px) rotateY(-35deg) rotate(-12deg)}to{transform:translateY(22px) rotateY(35deg) rotate(14deg) scale(1.12)}}
+@media(max-width:900px){.layang span{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.layang span{animation:none}}
 </style>
 </head>
 <body>
+<div class="layang" aria-hidden="true"><span style="left:4%;top:12%;animation-delay:-0.0s">💉</span><span style="right:6%;top:9%;animation-delay:-1.3s">🦠</span><span style="left:9%;top:44%;animation-delay:-2.6s">🧫</span><span style="right:5%;top:40%;animation-delay:-3.9s">🩺</span><span style="left:3%;top:76%;animation-delay:-5.2s">💊</span><span style="right:9%;top:70%;animation-delay:-6.5s">🌡️</span><span style="left:16%;top:90%;animation-delay:-7.8s">🩹</span><span style="right:17%;top:88%;animation-delay:-9.1s">🔬</span></div>
 <header><div class="wrap">
 <div id="logo"></div>
 <h1>Pelayanan Praja & KSA</h1>
 <div>Pendaftaran Kamar Sakit Asrama, IPDN Kampus Sumatera Barat</div>
 </div>
-<svg viewBox="0 0 760 220" role="img" aria-label="Ilustrasi rumah gadang di perbukitan Sumatera Barat">
-<circle cx="620" cy="60" r="30" fill="#e8b23a"/>
-<path d="M0 190L150 80L270 160L420 60L600 170L690 120L760 160V220H0Z" fill="#2c5d77"/>
-<path d="M0 195Q190 150 380 190T760 180V220H0Z" fill="#13795b"/>
-<path d="M210 120Q260 135 285 70Q300 130 330 135Q355 125 365 45Q375 110 380 112Q385 110 395 45Q405 125 430 135Q460 130 475 70Q500 135 550 120L525 150H235Z" fill="#7a2e24" stroke="#e8b23a" stroke-width="4" stroke-linejoin="round"/>
-<path d="M248 150H512L500 200H260Z" fill="#f2d9a0"/>
-<path d="M285 162h22v24h-22zM330 162h22v24h-22zM408 162h22v24h-22zM453 162h22v24h-22z" fill="#10264a"/>
-<path d="M366 200v-40h28v40z" fill="#7a2e24"/>
+<svg viewBox="0 0 760 180" role="img" aria-label="Ilustrasi klinik dan garis detak jantung">
+<path d="M0 130H170l20-45 28 85 30-110 25 70h40M447 130h50l22-50 28 80 22-30h191" fill="none" stroke="#7ee8d0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M315 55h130v125H315z" fill="#fff"/><path d="M445 55l18 14v111h-18z" fill="#a9d5d0"/>
+<path d="M305 55h150l-15-18H320z" fill="#7ee8d0"/>
+<path d="M368 68h24v18h18v24h-18v18h-24v-18h-18V86h18z" fill="#e5484d"/>
+<path d="M362 140h36v40h-36z" fill="#0b4650"/>
 </svg></header>
 <main>
 <nav>
-<button data-tab="daftar" aria-selected="true">Daftar KSA</button>
-<button data-tab="info" aria-selected="false">Alur</button>
-<button data-tab="game" aria-selected="false">Game santai</button>
-<button data-tab="admin" aria-selected="false">Admin</button>
+<button data-tab="beranda">🏠 Beranda</button>
+<button data-tab="daftar">📝 Daftar KSA</button>
+<button data-tab="status">📋 Riwayat</button>
+<button data-tab="info">🧭 Alur</button>
+<button data-tab="game">🃏 Kartu</button>
+<button data-tab="virus">🦠 Virus</button>
+<button data-tab="saran">💬 Saran</button>
+<button data-tab="admin">🔐 Admin</button>
 </nav>
 
-<section id="daftar">
+<section id="beranda">
+<h2>Selamat datang</h2>
+<p>Sedang kurang sehat? Daftar ke Kamar Sakit Asrama lewat menu Daftar KSA, lalu pantau statusnya di Riwayat.</p>
+<p class="note">Kondisi gawat? Langsung hubungi petugas KSA atau pengasuh.</p>
+</section>
+
+<section id="daftar" hidden>
 <p class="note">Kalau kondisimu gawat (sesak, pingsan, pendarahan, nyeri hebat), jangan tunggu form ini. Langsung hubungi petugas KSA atau pengasuh.</p>
 <form id="form">
 <label>Nama lengkap<input name="nama" required maxlength="80" autocomplete="name"></label>
@@ -70,7 +93,10 @@ input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px sol
 <button class="kirim" id="btn">Kirim pendaftaran</button>
 <div id="pesan" role="status"></div>
 </form>
-<h2 style="margin-top:24px">Pendaftaranmu</h2>
+</section>
+
+<section id="status" hidden>
+<h2>Pendaftaranmu</h2>
 <button class="kirim" id="segar" type="button">Perbarui status</button>
 <div id="riwayat"></div>
 </section>
@@ -86,6 +112,16 @@ input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px sol
 <p>Data yang kamu kirim hanya dipakai untuk pelayanan KSA.</p>
 </section>
 
+<section id="saran" hidden>
+<h2>Masukan dan saran</h2>
+<form id="formSaran">
+<label>Nama (boleh dikosongkan)<input name="nama" maxlength="80"></label>
+<label>Saranmu<textarea name="isi" rows="4" required maxlength="500"></textarea></label>
+<button class="kirim">Kirim saran</button>
+<div id="pesanSaran" role="status"></div>
+</form>
+</section>
+
 <section id="admin" hidden>
 <h2>Rekap pendaftar</h2>
 <form id="masuk">
@@ -94,6 +130,8 @@ input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px sol
 </form>
 <div id="infoAdmin" role="status"></div>
 <div id="daftarAdmin"></div>
+<h2 style="margin-top:24px">Saran masuk</h2>
+<div id="saranAdmin"></div>
 </section>
 
 <section id="game" hidden>
@@ -102,18 +140,32 @@ input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px sol
 <div class="grid" id="grid"></div>
 <button class="kirim" id="ulang">Acak ulang</button>
 </section>
+
+<section id="virus" hidden>
+<h2>Basmi virus</h2>
+<div>Skor: <b id="skor">0</b>, sisa waktu: <b id="waktu">30</b> detik</div>
+<div class="grid" id="arena" style="grid-template-columns:repeat(3,1fr)"></div>
+<button class="kirim" id="main">Mulai main</button>
+</section>
 </main>
 <script>
 // TEMPEL URL Web App Google Apps Script di sini
 const URL_DATA = "";
 
 const $ = s => document.querySelector(s);
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('nav button').forEach(x => {
-    x.setAttribute('aria-selected', x === b);
-    $('#' + x.dataset.tab).hidden = x !== b;
+const menu = [...document.querySelectorAll('nav button')];
+function tampil() {
+  const hal = menu.some(b => b.dataset.tab === location.hash.slice(1)) ? location.hash.slice(1) : 'beranda';
+  document.body.dataset.hal = hal;
+  menu.forEach(b => {
+    b.setAttribute('aria-selected', b.dataset.tab === hal);
+    $('#' + b.dataset.tab).hidden = b.dataset.tab !== hal;
   });
-});
+  scrollTo(0, 0);
+}
+menu.forEach(b => b.onclick = () => location.hash = b.dataset.tab);
+addEventListener('hashchange', tampil);
+tampil();
 
 async function kirim(data) {
   if (!URL_DATA) throw new Error('URL data belum dipasang.');
@@ -156,6 +208,16 @@ $('#form').onsubmit = async e => {
 };
 muatRiwayat();
 
+$('#formSaran').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, pesan = $('#pesanSaran');
+  pesan.textContent = 'Mengirim…';
+  try {
+    await kirim([...new FormData(form), ['aksi', 'saran']]);
+    form.reset();
+    pesan.textContent = 'Saran terkirim. Terima kasih!';
+  } catch { pesan.textContent = 'Saran belum terkirim. Coba lagi nanti.'; }
+};
 let sandi = '';
 async function muatAdmin() {
   const info = $('#infoAdmin');
@@ -173,6 +235,12 @@ async function muatAdmin() {
         catch (err) { info.textContent = 'Status gagal disimpan: ' + err.message; }
       };
       el.append(pilih);
+      return el;
+    }));
+    $('#saranAdmin').replaceChildren(...(j.saran || []).map(x => {
+      const el = document.createElement('div');
+      el.className = 'kartu';
+      el.textContent = `${x.nama || 'Tanpa nama'}: ${x.isi}`;
       return el;
     }));
   } catch (err) { info.textContent = err.message; }
@@ -208,6 +276,28 @@ function mulai() {
 }
 $('#ulang').onclick = mulai;
 mulai();
+
+let skor = 0, sisa = 0, jam, lompat;
+const lubang = Array.from({ length: 9 }, (_, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Kotak ' + (i + 1));
+  b.onclick = () => { if (sisa && b.textContent) { b.textContent = ''; $('#skor').textContent = ++skor; } };
+  return b;
+});
+$('#arena').append(...lubang);
+$('#main').onclick = () => {
+  clearInterval(jam); clearInterval(lompat);
+  skor = 0; sisa = 30;
+  $('#skor').textContent = 0; $('#waktu').textContent = 30;
+  lompat = setInterval(() => {
+    lubang.forEach(b => b.textContent = '');
+    lubang[Math.floor(Math.random() * 9)].textContent = '🦠';
+  }, 800);
+  jam = setInterval(() => {
+    $('#waktu').textContent = --sisa;
+    if (!sisa) { clearInterval(jam); clearInterval(lompat); lubang.forEach(b => b.textContent = ''); }
+  }, 1000);
+};
 </script>
 </body>
 </html>
